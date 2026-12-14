@@ -1,0 +1,8 @@
+services:
+  eventfield:
+    image: ghcr.io/oro-sean/eventfield_webapp:latest
+    build: .
+    container_name: eventfield
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
