@@ -24,10 +24,10 @@ def find_starts(log: pd.DataFrame, recall_threshold_s: int = 1800) -> list[Start
     tm = log["Tm2Gn"].to_numpy()
     prev = np.roll(tm, 1)
     prev[0] = np.nan
-    crossing = (prev > 0) & (prev <= MAX_STEP_TO_GUN_S) & (tm <= 0)
-    # The gun is the last positive reading plus the time it still showed.
-    gun_rows = np.flatnonzero(crossing) - 1
-    gun_rows = gun_rows + np.round(tm[gun_rows]).astype(int)
+    crossing = np.flatnonzero((prev > 0) & (prev <= MAX_STEP_TO_GUN_S) & (tm <= 0))
+    # The timer keeps running after the gun, so the first reading at or below
+    # zero says how many seconds ago the gun was.
+    gun_rows = np.clip(crossing + np.round(tm[crossing]).astype(int), 0, len(tm) - 1)
 
     guns: list[int] = []
     for row in gun_rows:

@@ -19,6 +19,9 @@ Then open http://localhost:8501 (or `http://<machine-name>:8501` from another
 computer on your network). `docker compose down` stops it. After pulling new
 code, run `docker compose up -d --build` again.
 
+If port 8501 is already in use, put `EVENTFIELD_PORT=8502` (or any free port)
+in a `.env` file next to `docker-compose.yml` before starting it.
+
 Once CI has published the image to GHCR you can skip the build:
 `docker login ghcr.io` with a GitHub token that can read packages, then
 `docker compose pull && docker compose up -d`.
