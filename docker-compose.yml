@@ -1,0 +1,10 @@
+services:
+  eventfield:
+    image: ghcr.io/oro-sean/eventfield_webapp:latest
+    build: .
+    container_name: eventfield
+    ports:
+      # Set EVENTFIELD_PORT (for example in a .env file next to this one) if
+      # 8501 is already taken on the host.
+      - "${EVENTFIELD_PORT:-8501}:8501"
+    restart: unless-stopped
